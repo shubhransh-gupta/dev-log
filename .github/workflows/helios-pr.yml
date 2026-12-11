@@ -1,0 +1,38 @@
+# Helios PR workflow — copied into your repo by `helios init --pr`
+# Creates a daily Pull Request with trending tech news & auto-merges it.
+# Make sure Settings -> Actions -> General -> Workflow permissions has
+# "Allow GitHub Actions to create and approve pull requests" enabled.
+
+name: Helios Daily PR
+
+on:
+  schedule:
+    # 01:30 UTC == 07:00 Asia/Kolkata
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: "Comma-separated tech topics (e.g. ios,swift,ai)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  helios-pr:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Helios PR Digest
+        uses: shubhransh-gupta/helios@main
+        with:
+          topics: ${{ github.event.inputs.topics || 'ios,swift,ai' }}
+          max_items: "5"
+          base_branch: main
+          auto_merge: "true"
+          merge_method: squash
