@@ -36,3 +36,5 @@ jobs:
           base_branch: main
           auto_merge: "true"
           merge_method: squash
+          co_authors: |
+            Sayana Chand.K <87315927+schand-k@users.noreply.github.com>

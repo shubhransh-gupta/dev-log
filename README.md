@@ -35,4 +35,4 @@ Writing down the day's work forces me to articulate what I did and why, which is
 
 ---
 
-Tooling: [Helios](https://github.com/shubhransh-gupta/helios) · MIT
+Tooling: [Helios](https://github.com/shubhransh-gupta/helios) · Co-authored with [Sayana Chand.K (`@schand-k`)](https://github.com/schand-k) · MIT

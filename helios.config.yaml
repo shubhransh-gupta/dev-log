@@ -24,6 +24,11 @@ logs_dir: logs
 # Commit message template. {date} is replaced with YYYY-MM-DD
 commit_message: "chore(helios): daily log {date}"
 
+# Co-authors credited in every daily commit & PR
+co_authors:
+  - name: Sayana Chand.K
+    email: 87315927+schand-k@users.noreply.github.com
+
 # Branch to commit on
 branch: main
 
